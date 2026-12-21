@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>똑딱 메모</title>
-<meta name="theme-color" content="#F5F6FA" id="meta-theme">
+<meta name="theme-color" content="#EFF8F2" id="meta-theme">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -15,11 +15,12 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root {
-  --bg: #F5F6FA; --card: #FFFFFF; --ink: #1F2430; --ink2: #5B6475; --mute: #9AA3B2; --line: #E6E8EF; --line2: #F0F1F5;
-  --accent: #4F6BFF; --accent-soft: #EEF1FF; --on-accent: #FFFFFF;
-  --hw: #F26B1D; --hw-soft: #FFF0E5; --ev: #4F6BFF; --ev-soft: #EAEEFF; --todo: #12A36E; --todo-soft: #E3F6EE;
+  --bg: #EFF8F2; --card: #FFFFFF; --ink: #17291E; --ink2: #486052; --mute: #8CA394; --line: #D7EADD; --line2: #EBF5EE;
+  --accent: #1FB86E; --accent-soft: #DDF5E7; --on-accent: #FFFFFF; --accent-shadow: rgba(31, 184, 110, .38);
+  --hw: #F2711C; --hw-soft: #FFF0E3; --ev: #3B82F6; --ev-soft: #E6EFFE; --todo: #0A9BB0; --todo-soft: #DFF4F7;
+  --quiz: #8B5CF6; --quiz-soft: #F0EAFF;
   --red: #E5484D; --red-soft: #FDECEC; --sat: #3B7BF6;
-  --shadow: 0 6px 24px rgba(20, 30, 60, .10);
+  --shadow: 0 6px 22px rgba(20, 70, 40, .09);
   --tabh: 60px;
   --safe-b: env(safe-area-inset-bottom, 0px);
   --vvh: 100dvh; --vvt: 0px;
@@ -27,8 +28,9 @@
 }
 :root[data-theme="dark"] {
   --bg: #111318; --card: #1B1E25; --ink: #ECEEF3; --ink2: #B3BAC7; --mute: #7C8496; --line: #2A2F3A; --line2: #23272F;
-  --accent: #7B8CFF; --accent-soft: #252B48; --on-accent: #0F1222;
-  --hw: #FF9A57; --hw-soft: #3A2A1F; --ev: #8C9BFF; --ev-soft: #262C48; --todo: #3CCB94; --todo-soft: #1C3329;
+  --accent: #3DD68C; --accent-soft: #1D3529; --on-accent: #0B1A12; --accent-shadow: rgba(61, 214, 140, .30);
+  --hw: #FF9A57; --hw-soft: #3A2A1F; --ev: #7FA8FF; --ev-soft: #22304A; --todo: #4CC9DB; --todo-soft: #173238;
+  --quiz: #B59BFF; --quiz-soft: #2C2547;
   --red: #FF6B6F; --red-soft: #3A2224; --sat: #6FA0FF;
   --shadow: 0 6px 24px rgba(0, 0, 0, .45);
 }
@@ -71,6 +73,7 @@ main { padding: 0 0 calc(var(--tabh) + var(--safe-b) + 90px); }
 .ch.hw { background: var(--hw-soft); color: var(--hw); }
 .ch.ev { background: var(--ev-soft); color: var(--ev); }
 .ch.todo { background: var(--todo-soft); color: var(--todo); }
+.ch.quiz { background: var(--quiz); color: #fff; text-align: center; letter-spacing: -.3px; }
 .ch.done { opacity: .45; text-decoration: line-through; }
 .ch.more { background: none; color: var(--mute); padding: 0 2px; }
 
@@ -85,6 +88,8 @@ main { padding: 0 0 calc(var(--tabh) + var(--safe-b) + 90px); }
 .dp-add .hw { background: var(--hw-soft); color: var(--hw); }
 .dp-add .ev { background: var(--ev-soft); color: var(--ev); }
 .dp-add .todo { background: var(--todo-soft); color: var(--todo); }
+.dp-add .quiz { background: var(--quiz-soft); color: var(--quiz); }
+.dp-add button { font-size: 13.5px; letter-spacing: -.3px; }
 .sec-t { font-size: 12px; font-weight: 700; color: var(--mute); margin: 12px 2px 4px; }
 .empty { color: var(--mute); text-align: center; font-size: 14px; padding: 18px 0 12px; }
 .tip { color: var(--mute); font-size: 12px; text-align: center; padding: 4px 0 6px; }
@@ -96,7 +101,7 @@ main { padding: 0 0 calc(var(--tabh) + var(--safe-b) + 90px); }
 .chk svg { width: 16px; height: 16px; opacity: 0; color: #fff; }
 .chk.on { border-color: transparent; }
 .chk.on svg { opacity: 1; }
-.chk.hw.on { background: var(--hw); } .chk.todo.on { background: var(--todo); }
+.chk.hw.on { background: var(--hw); } .chk.todo.on { background: var(--todo); } .chk.quiz.on { background: var(--quiz); }
 .dot { flex: 0 0 24px; display: flex; justify-content: center; padding-top: 7px; }
 .dot i { width: 10px; height: 10px; border-radius: 5px; background: var(--ev); }
 .rb { flex: 1; min-width: 0; }
@@ -107,6 +112,7 @@ main { padding: 0 0 calc(var(--tabh) + var(--safe-b) + 90px); }
 .tag.hw { background: var(--hw-soft); color: var(--hw); }
 .tag.ev { background: var(--ev-soft); color: var(--ev); }
 .tag.todo { background: var(--todo-soft); color: var(--todo); }
+.tag.quiz { background: var(--quiz-soft); color: var(--quiz); }
 .tag.late { background: var(--red-soft); color: var(--red); }
 .tag.soon { background: var(--hw); color: #fff; }
 
@@ -135,7 +141,7 @@ main { padding: 0 0 calc(var(--tabh) + var(--safe-b) + 90px); }
 .tabs button svg { width: 24px; height: 24px; }
 .tabs button.on { color: var(--accent); }
 .badge { position: absolute; top: 6px; left: calc(50% + 6px); min-width: 18px; height: 18px; border-radius: 9px; background: var(--red); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0 5px; }
-.fab { position: fixed; right: 18px; bottom: calc(var(--tabh) + var(--safe-b) + 18px); z-index: 31; width: 60px; height: 60px; border-radius: 22px; background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 24px rgba(79, 107, 255, .40); display: flex; align-items: center; justify-content: center; }
+.fab { position: fixed; right: 18px; bottom: calc(var(--tabh) + var(--safe-b) + 18px); z-index: 31; width: 60px; height: 60px; border-radius: 22px; background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 24px var(--accent-shadow); display: flex; align-items: center; justify-content: center; }
 .fab svg { width: 30px; height: 30px; }
 .fab:active { transform: scale(.94); }
 
@@ -201,6 +207,28 @@ main { padding: 0 0 calc(var(--tabh) + var(--safe-b) + 90px); }
 .ta-link svg { flex: 0 0 14px; width: 14px; height: 14px; }
 .ta-link span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ed-body.memo .ta-links { margin-top: 8px; max-height: 30%; overflow-y: auto; }
+
+/* 단어시험 숫자패드 */
+.qz-date { display: flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 800; margin: 2px 0 10px; }
+.qz-date small { font-size: 12px; font-weight: 700; color: var(--quiz); background: var(--quiz-soft); padding: 2px 8px; border-radius: 6px; }
+.qz-date .chg { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--ink2); padding: 6px 10px; border-radius: 9px; background: var(--line2); }
+.qz-names { margin-bottom: 10px; }
+.qz-names .chip.on { background: var(--quiz); border-color: var(--quiz); color: #fff; }
+.qz-disp { text-align: center; font-size: 34px; font-weight: 800; letter-spacing: -.5px; padding: 8px 0 4px; min-height: 58px; }
+.qz-disp .u { font-size: 20px; color: var(--quiz); margin-right: 6px; }
+.qz-disp .ph { color: var(--mute); font-weight: 600; }
+.qz-disp .cur { display: inline-block; width: 2px; height: 30px; background: var(--quiz); vertical-align: -4px; margin-left: 2px; animation: qzblink 1s steps(1) infinite; }
+@keyframes qzblink { 50% { opacity: 0; } }
+.qz-sug { display: flex; justify-content: center; gap: 6px; min-height: 36px; margin-bottom: 10px; }
+.qz-sug .chip { border-color: var(--quiz); color: var(--quiz); }
+.qz-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.qz-pad button { height: 54px; border-radius: 14px; background: var(--line2); font-size: 24px; font-weight: 700; }
+.qz-pad button:active { background: var(--line); }
+.qz-pad .k-t { color: var(--quiz); }
+.qz-pad svg { width: 26px; height: 26px; vertical-align: middle; }
+.qz-foot { display: flex; gap: 8px; margin-top: 10px; }
+.qz-foot .pri { flex: 1; background: var(--quiz); color: #fff; }
+.qz-foot .del { flex: 0 0 auto; padding: 0 16px; color: var(--red); background: var(--line2); }
 
 /* 날짜 선택 */
 .pk-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
@@ -411,9 +439,11 @@ function holNames(s) {
    ========================================================= */
 const DB_KEY = 'ddmemo:v1';
 const DEF_SUBJECTS = ['국어', '영어', '수학', '사회', '과학', '한국사', '기타'];
+const DEF_QUIZ = ['영어 단어'];
 function freshState() {
   return { items: [], memos: [], subjects: DEF_SUBJECTS.slice(), customHol: [], lastSubject: '',
-    set: { weekStart: 0, theme: 'auto', lastBackup: '' } };
+    quizNames: DEF_QUIZ.slice(), lastQuiz: '',
+    set: { weekStart: 0, theme: 'green', lastBackup: '' } };
 }
 function normalize(d) {
   const f = freshState();
@@ -424,7 +454,9 @@ function normalize(d) {
     subjects: Array.isArray(d.subjects) && d.subjects.length ? d.subjects.map(String) : f.subjects,
     customHol: Array.isArray(d.customHol) ? d.customHol.filter(h => h && isYmd(h.date)) : [],
     lastSubject: d.lastSubject || '',
-    set: Object.assign(f.set, d.set || {}),
+    quizNames: Array.isArray(d.quizNames) && d.quizNames.length ? d.quizNames.map(String) : f.quizNames,
+    lastQuiz: d.lastQuiz || '',
+    set: (() => { const st = Object.assign(f.set, d.set || {}); if (st.theme !== 'dark') st.theme = 'green'; return st; })(),
   };
 }
 let S;
@@ -475,13 +507,12 @@ const UI = { tab: 'cal', y: 0, m: 0, sel: todayStr(), hwF: 'todo', memoQ: '' };
 (function () { const d = new Date(); UI.y = d.getFullYear(); UI.m = d.getMonth(); })();
 
 /* ---------- 테마 ---------- */
-const _mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+// 기본은 항상 그린 테마 (휴대폰이 다크 모드여도), 설정에서 '다크'를 고를 때만 어둡게
 function applyTheme() {
-  const t = S.set.theme === 'auto' ? (_mq && _mq.matches ? 'dark' : 'light') : S.set.theme;
+  const t = S.set.theme === 'dark' ? 'dark' : 'green';
   document.documentElement.dataset.theme = t;
-  $('#meta-theme').setAttribute('content', t === 'dark' ? '#111318' : '#F5F6FA');
+  $('#meta-theme').setAttribute('content', t === 'dark' ? '#111318' : '#EFF8F2');
 }
-if (_mq && _mq.addEventListener) _mq.addEventListener('change', () => { if (S.set.theme === 'auto') applyTheme(); });
 
 /* =========================================================
    그리기
@@ -517,8 +548,9 @@ function renderCal() {
   $('#cal-grid').innerHTML = monthCells(UI.y, UI.m).map(d => {
     const s = _ymd(d), dw = d.getDay(), hn = holNames(s), dd = dayData(s);
     const chips = [];
+    dd.due.filter(h => h.quiz).forEach(h => chips.push(`<span class="ch quiz${h.done ? ' done' : ''}">${esc(quizChip(h))}</span>`));
     dd.ev.forEach(e => chips.push(`<span class="ch ev">${esc(e.title)}</span>`));
-    dd.due.forEach(h => chips.push(`<span class="ch hw${h.done ? ' done' : ''}">${esc(h.subject || firstLine(h.text))}</span>`));
+    dd.due.filter(h => !h.quiz).forEach(h => chips.push(`<span class="ch hw${h.done ? ' done' : ''}">${esc(h.subject || firstLine(h.text))}</span>`));
     dd.todo.forEach(t => chips.push(`<span class="ch todo${t.done ? ' done' : ''}">${esc(firstLine(t.text))}</span>`));
     const max = hn.length ? 2 : 3;
     const shown = chips.length > max ? chips.slice(0, max - 1).concat(`<span class="ch more">+${chips.length - max + 1}</span>`) : chips;
@@ -538,10 +570,11 @@ function rowHtml(it, opt = {}) {
     return `<div class="row" data-act="open" data-id="${it.id}"${opt.date ? ` data-d="${opt.date}"` : ''}><div class="dot"><i></i></div>` +
       `<div class="rb"><div class="rt">${esc(it.title)}</div>${meta.length ? `<div class="rm">${meta.join(' · ')}</div>` : ''}</div></div>`;
   }
-  const isHw = it.type === 'hw', tcls = isHw ? 'hw' : 'todo';
+  const isHw = it.type === 'hw', isQuiz = !!(isHw && it.quiz), tcls = isQuiz ? 'quiz' : isHw ? 'hw' : 'todo';
   const meta = [];
   if (isHw) {
-    if (it.subject) meta.push(`<span class="tag hw">${esc(it.subject)}</span>`);
+    if (isQuiz) meta.push(`<span class="tag quiz">단어시험</span>`);
+    else if (it.subject) meta.push(`<span class="tag hw">${esc(it.subject)}</span>`);
     if (opt.given) meta.push(`<span>${fmtS(it.due)}까지</span>`);
     else if (opt.list) {
       if (!it.done) {
@@ -555,7 +588,7 @@ function rowHtml(it, opt = {}) {
   } else if (it.time) meta.push(`<span>${fmtTime(it.time)}</span>`);
   return `<div class="row${it.done ? ' done' : ''}" data-act="open" data-id="${it.id}">` +
     `<button class="chk ${tcls}${it.done ? ' on' : ''}" data-act="check" data-id="${it.id}" aria-label="완료">${ICON_CHECK}</button>` +
-    `<div class="rb"><div class="rt">${esc(stripZws(it.text))}</div>${meta.length ? `<div class="rm">${meta.join('')}</div>` : ''}</div></div>`;
+    `<div class="rb"><div class="rt">${esc(isQuiz ? quizTitle(it) : stripZws(it.text))}</div>${meta.length ? `<div class="rm">${meta.join('')}</div>` : ''}</div></div>`;
 }
 
 function renderDay() {
@@ -563,11 +596,13 @@ function renderDay() {
   const n = diffDays(todayStr(), s);
   const rel = n === 0 ? '오늘' : n === 1 ? '내일' : n === -1 ? '어제' : n > 0 ? n + '일 뒤' : (-n) + '일 전';
   let h = `<div class="dp-head"><b>${fmtMD(s)}</b>${hn.length ? `<span class="hol">${esc(hn.join(', '))}</span>` : ''}<span class="dd">${rel}</span></div>` +
-    `<div class="dp-add"><button class="hw" data-act="new" data-type="hw">+ 숙제</button><button class="ev" data-act="new" data-type="event">+ 일정</button><button class="todo" data-act="new" data-type="todo">+ 할일</button></div>`;
+    `<div class="dp-add"><button class="hw" data-act="new" data-type="hw">+ 숙제</button><button class="quiz" data-act="new" data-type="quiz">+ 단어시험</button><button class="ev" data-act="new" data-type="event">+ 일정</button><button class="todo" data-act="new" data-type="todo">+ 할일</button></div>`;
   const total = dd.due.length + dd.given.length + dd.ev.length + dd.todo.length;
   if (!total) h += `<div class="empty">이 날은 비어 있어요</div><div class="tip">날짜를 한 번 더 누르면 바로 숙제를 적을 수 있어요</div>`;
+  const qz = dd.due.filter(x => x.quiz), hwDue = dd.due.filter(x => !x.quiz);
+  if (qz.length) h += `<div class="sec-t">단어시험</div>` + qz.map(x => rowHtml(x)).join('');
   if (dd.ev.length) h += `<div class="sec-t">일정</div>` + dd.ev.map(e => rowHtml(e, { date: s })).join('');
-  if (dd.due.length) h += `<div class="sec-t">이 날까지 할 숙제</div>` + dd.due.map(x => rowHtml(x)).join('');
+  if (hwDue.length) h += `<div class="sec-t">이 날까지 할 숙제</div>` + hwDue.map(x => rowHtml(x)).join('');
   if (dd.todo.length) h += `<div class="sec-t">할일</div>` + dd.todo.map(x => rowHtml(x)).join('');
   if (dd.given.length) h += `<div class="sec-t">이 날 받은 숙제</div>` + dd.given.map(x => rowHtml(x, { given: true })).join('');
   $('#day-panel').innerHTML = h;
@@ -1324,6 +1359,116 @@ function openEditor(o) {
   draw(!isEdit);
 }
 
+/* =========================================================
+   단어시험 (숙제의 한 종류: quiz = { from, to }, subject = 시험 이름, text = 'Day 15~22')
+   · 날짜 누르기 → [+단어시험] → 숫자패드로 15 ~ 22 → 저장
+   · 휴대폰 키보드를 띄우지 않는 전용 숫자패드 (아이폰 숫자 키보드엔 '-'가 없어서)
+   · 같은 이름의 지난번 시험 범위 다음을 추천 (15~22 → 23~30)
+   ========================================================= */
+function quizRange(q) { return q.to && q.to !== q.from ? q.from + '~' + q.to : String(q.from); }
+function quizTitle(it) { return (it.subject ? it.subject + ' ' : '') + 'Day ' + quizRange(it.quiz); }
+function quizChip(it) { return quizRange(it.quiz); }            // 칸이 좁아 범위만 (보라색 = 단어시험)
+function quizSuggest(name, exceptId) {
+  const last = S.items.filter(x => x.quiz && x.subject === name && x.id !== exceptId)
+    .sort((a, b) => (b.due || '').localeCompare(a.due || '') || (b.createdAt || 0) - (a.createdAt || 0))[0];
+  if (!last) return null;
+  const f = last.quiz.from, t = last.quiz.to || f, n = t - f + 1;
+  return n > 1 ? (t + 1) + '~' + (t + n) : String(t + 1);
+}
+function openQuiz(o) {
+  const rec = o.rec || null;
+  const st = {
+    date: rec ? rec.due : (isYmd(o.date) ? o.date : todayStr()),
+    name: rec ? rec.subject : (S.quizNames.includes(S.lastQuiz) ? S.lastQuiz : S.quizNames[0]),
+    str: rec ? quizRange(rec.quiz) : '',
+  };
+  const init = JSON.stringify(st);
+  const el = mkLayer(`<div class="sheet"><div class="grab"></div><div class="qz-body"></div></div>`);
+  const KEY_BS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17 9l-5 6M12 9l5 6"/></svg>';
+  let L = null;
+  const draw = () => {
+    const sug = quizSuggest(st.name, rec && rec.id);
+    const disp = st.str ? esc(st.str.replace('~', ' ~ ')) : '<span class="ph">15 ~ 22</span>';
+    $('.qz-body', el).innerHTML = `
+      <div class="qz-date">${fmtMD(st.date)} <small>${ddLabel(st.date)}</small><button class="chg" data-q="date">날짜 바꾸기</button></div>
+      <div class="chips scroll qz-names">${S.quizNames.map(n => `<button class="chip${n === st.name ? ' on' : ''}" data-qn="${esc(n)}">${esc(n)}</button>`).join('')}<button class="chip add" data-q="addname">+ 이름</button></div>
+      <div class="qz-disp"><span class="u">Day</span>${disp}<span class="cur"></span></div>
+      <div class="qz-sug">${sug && sug !== st.str ? `<button class="chip" data-qs="${sug}">추천: Day ${sug.replace('~', ' ~ ')}</button>` : ''}</div>
+      <div class="qz-pad">${['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(k => `<button data-k="${k}">${k}</button>`).join('')}
+        <button data-k="~" class="k-t">~</button><button data-k="0">0</button><button data-k="bs" aria-label="지우기">${KEY_BS}</button></div>
+      <div class="qz-foot">${rec ? `<button class="btn del" data-q="del">삭제</button>` : ''}<button class="btn pri" data-q="save">저장</button></div>`;
+  };
+  function key(k) {
+    if (k === 'bs') st.str = st.str.slice(0, -1);
+    else if (k === '~') { if (/^\d+$/.test(st.str)) st.str += '~'; }
+    else if (/^\d$/.test(k)) {
+      const part = st.str.split('~').pop();
+      if (part.length >= 3) return;
+      if (part === '' && k === '0') return;               // 0으로 시작하지 않게
+      st.str += k;
+    }
+    draw();
+  }
+  function commit() {
+    const m = st.str.match(/^(\d+)(?:~(\d*))?$/);
+    if (!m) { toast('시험 범위를 눌러 주세요 (예: 15 ~ 22)'); return; }
+    let from = +m[1], to = m[2] ? +m[2] : from;
+    if (to < from) [from, to] = [to, from];
+    const quiz = { from, to: to === from ? null : to };
+    const now = Date.now(), td = todayStr();
+    const fields = { subject: st.name, text: 'Day ' + quizRange(quiz), due: st.date, quiz };
+    if (rec) Object.assign(rec, fields, { given: rec.given && rec.given <= st.date ? rec.given : (td < st.date ? td : st.date), updatedAt: now });
+    else S.items.push(Object.assign({ id: uid(), type: 'hw', given: td < st.date ? td : st.date, done: false, doneAt: null, createdAt: now, updatedAt: now }, fields));
+    S.lastQuiz = st.name;
+    save(); renderAll(); Layers.close(L);
+    toast(`${rec ? '고쳤어요' : '단어시험을 적었어요'} · ${fmtS(st.date)} ${ddLabel(st.date)}`);
+  }
+  async function tryClose() {
+    if (JSON.stringify(st) === init) { Layers.close(L); return; }
+    const v = await ask('저장하지 않은 내용이 있어요', [{ label: '저장하기', cls: 'pri', value: 'save' }, { label: '저장 안 하고 닫기', value: 'drop' }]);
+    if (v === 'save') commit(); else if (v === 'drop') Layers.close(L);
+  }
+  // PC 키보드로도 입력 (숫자 · ~ · - · Backspace · Enter)
+  const onKey = e => {
+    if (Layers.top() !== L || (e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) return;
+    if (/^\d$/.test(e.key)) key(e.key);
+    else if (e.key === '~' || e.key === '-') key('~');
+    else if (e.key === 'Backspace') key('bs');
+    else if (e.key === 'Enter') commit();
+    else return;
+    e.preventDefault();
+  };
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const ds = b.dataset;
+    if (ds.k) return key(ds.k);
+    if (ds.qs) { st.str = ds.qs; draw(); return; }
+    if (ds.qn) { st.name = ds.qn; draw(); return; }
+    if (ds.q === 'save') return commit();
+    if (ds.q === 'del') { Layers.close(L); removeWithUndo('item', rec.id); return; }
+    if (ds.q === 'date') { pickDate(st.date, v => { st.date = v; draw(); }, '단어시험 보는 날'); return; }
+    if (ds.q === 'addname') {
+      const inp = document.createElement('input');
+      inp.className = 'chip-in'; inp.placeholder = '예: 국어 어휘'; inp.maxLength = 10; inp.enterKeyHint = 'done';
+      b.replaceWith(inp); inp.focus();
+      let fin = false;
+      const finish = () => {
+        if (fin) return; fin = true;
+        const v = inp.value.trim();
+        if (v && !S.quizNames.includes(v)) { S.quizNames.push(v); save(); }
+        if (v) st.name = v;
+        draw();
+      };
+      inp.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); finish(); } });
+      inp.addEventListener('blur', finish);
+    }
+  });
+  draw();
+  L = Layers.open(el, { onBack: tryClose, onClose: () => document.removeEventListener('keydown', onKey) });
+  document.addEventListener('keydown', onKey);
+}
+
 /* ---------- 지우기 (되돌리기 가능) ---------- */
 function removeWithUndo(kind, id) {
   const arr = kind === 'memo' ? S.memos : S.items;
@@ -1340,7 +1485,7 @@ function toggleDone(id) {
   it.doneAt = it.done ? Date.now() : null;
   it.updatedAt = Date.now();
   save(); renderAll();
-  if (it.done) toast(it.type === 'hw' ? '숙제 완료! 👏' : '완료!', { label: '되돌리기', fn: () => { it.done = false; it.doneAt = null; save(); renderAll(); } });
+  if (it.done) toast(it.quiz ? '다 외웠어요! 👏' : it.type === 'hw' ? '숙제 완료! 👏' : '완료!', { label: '되돌리기', fn: () => { it.done = false; it.doneAt = null; save(); renderAll(); } });
 }
 
 /* =========================================================
@@ -1353,11 +1498,15 @@ function openSettings() {
     const custom = S.customHol.slice().sort((a, b) => a.date.localeCompare(b.date));
     $('.set-body', el).innerHTML = `
       <div class="set-sec"><h4>화면</h4>
-        <div class="set-row">${[['auto', '자동'], ['light', '밝게'], ['dark', '어둡게']].map(([v, l]) => `<button class="chip${S.set.theme === v ? ' on' : ''}" data-theme="${v}">${l}</button>`).join('')}</div>
+        <div class="set-row">${[['green', '그린 (기본)'], ['dark', '다크']].map(([v, l]) => `<button class="chip${S.set.theme === v ? ' on' : ''}" data-theme="${v}">${l}</button>`).join('')}</div>
         <div class="set-row" style="margin-top:8px">${[[0, '일요일부터'], [1, '월요일부터']].map(([v, l]) => `<button class="chip${S.set.weekStart === v ? ' on' : ''}" data-ws="${v}">${l}</button>`).join('')}</div>
       </div>
       <div class="set-sec"><h4>과목 (누르면 지워요)</h4>
         <div class="set-row">${S.subjects.map((s, i) => `<button class="chip" data-sjdel="${i}">${esc(s)} ✕</button>`).join('')}<button class="chip add" data-sjnew>+ 과목</button></div>
+      </div>
+      <div class="set-sec"><h4>단어시험 이름 (누르면 지워요)</h4>
+        <div class="set-row">${S.quizNames.map((s, i) => `<button class="chip" data-qzdel="${i}">${esc(s)} ✕</button>`).join('')}</div>
+        <div class="set-note">새 이름은 단어시험 입력창의 [+ 이름]으로 추가해요.</div>
       </div>
       <div class="set-sec"><h4>우리 학교 쉬는 날 (재량휴업일 등)</h4>
         <div class="hol-list">${custom.length ? custom.map(h => `<div class="row"><div class="rb"><div class="rt" style="font-size:14px">${fmtMD(h.date)} · ${esc(h.name)}</div></div><button class="x-btn" data-hdel="${h.date}">✕</button></div>`).join('') : '<div class="set-note">빨간 날(공휴일·대체공휴일)은 자동으로 표시돼요.</div>'}</div>
@@ -1385,6 +1534,13 @@ function openSettings() {
       if (S.subjects.length <= 1) { toast('과목은 하나 이상 있어야 해요'); return; }
       S.subjects.splice(i, 1); save(); draw();
       toast(`'${name}' 과목을 지웠어요`, { label: '되돌리기', fn: () => { S.subjects.splice(i, 0, name); save(); draw(); } });
+      return;
+    }
+    if (ds.qzdel != null) {
+      const i = +ds.qzdel, name = S.quizNames[i];
+      if (S.quizNames.length <= 1) { toast('시험 이름은 하나 이상 있어야 해요'); return; }
+      S.quizNames.splice(i, 1); save(); draw();
+      toast(`'${name}'을(를) 지웠어요`, { label: '되돌리기', fn: () => { S.quizNames.splice(i, 0, name); save(); draw(); } });
       return;
     }
     if ('sjnew' in ds) {
@@ -1485,7 +1641,7 @@ document.addEventListener('click', e => {
     selectDate(s);
     return;
   }
-  if (act === 'new') { openEditor({ type: a.dataset.type, date: UI.sel }); return; }
+  if (act === 'new') { if (a.dataset.type === 'quiz') openQuiz({ date: UI.sel }); else openEditor({ type: a.dataset.type, date: UI.sel }); return; }
   if (act === 'fab') {
     if (UI.tab === 'hw') openEditor({ type: 'hw', date: todayStr() });
     else openEditor({ type: 'memo', date: UI.tab === 'cal' ? UI.sel : todayStr() });
@@ -1494,7 +1650,8 @@ document.addEventListener('click', e => {
   if (act === 'check') { e.stopPropagation(); toggleDone(a.dataset.id); return; }
   if (act === 'open') {
     const it = itemById(a.dataset.id);
-    if (it) openEditor({ type: it.type, rec: it, date: a.dataset.d || UI.sel });
+    if (it && it.quiz) openQuiz({ rec: it });
+    else if (it) openEditor({ type: it.type, rec: it, date: a.dataset.d || UI.sel });
     return;
   }
   if (act === 'memo') { const m = memoById(a.dataset.id); if (m) openEditor({ type: 'memo', rec: m }); return; }

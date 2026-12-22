@@ -2,7 +2,7 @@
    · 화면(index.html): 인터넷 되면 최신 것을 받고, 안 되면 저장된 것으로 열기
    · 그 밖의 파일(아이콘·글꼴 등): 저장된 것 먼저
    · 파일을 고쳐 올릴 때 VERSION 숫자를 올리면 예전 저장본이 정리됨 */
-const VERSION = 'ddmemo-v6';
+const VERSION = 'ddmemo-v7';
 const CORE = ['./', './index.html', './lunar.min.js', './manifest.json', './icon-192.png', './icon-512.png', './icon-512-mask.png'];
 
 self.addEventListener('install', e => {

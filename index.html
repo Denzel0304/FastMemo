@@ -61,16 +61,18 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--ev); outline-of
 .ibtn svg { width: 22px; height: 22px; }
 .top .back { margin-left: -10px; }
 .today-btn { font-size: 14px; font-weight: 700; height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--board-sub); color: var(--board-ink); }
-/* 7일 띠 */
+/* 이번 주 띠: 달력의 한 줄 그대로 */
 .wk { display: grid; grid-template-columns: repeat(7, 1fr); margin: 4px -4px 0 -8px; }
 .wk button { display: flex; flex-direction: column; align-items: center; padding: 4px 0 5px; border-radius: 12px; color: var(--board-ink); }
 .wk span { font-size: 12px; font-weight: 600; color: var(--board-sub); }
 .wk b { font-size: 17px; font-weight: 700; line-height: 1.35; }
 .wk .hol b, .wk .hol span { color: #FFB0B0; }
+.wk .sat b, .wk .sat span { color: #A9CBFF; } .wk .past { opacity: .62; }
 .wk i { display: flex; gap: 3px; height: 6px; margin-top: 2px; }
 .wk i em { width: 6px; height: 6px; border-radius: 3px; background: #FFE28A; }
 .wk .on { background: var(--card); }
-.wk .on b { color: var(--ink); } .wk .on span { color: var(--ink2); } .wk .on i em { background: var(--accent); }
+.wk .on b { color: var(--ink); } .wk .on span { color: var(--ink2); } .wk .on.hol b, .wk .on.hol span { color: var(--red); } .wk .on.sat b, .wk .on.sat span { color: var(--sat); } .wk .on i em { background: var(--accent); }
+:root[data-theme="dark"] .wk .on { background: var(--accent); } :root[data-theme="dark"] .wk .on :is(b, span) { color: var(--on); } :root[data-theme="dark"] .wk .on i em { background: var(--on); }
 .wk button:active { background: var(--board-line); } .wk .on:active { background: var(--card); }
 
 main { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: 20px; }
@@ -578,8 +580,8 @@ function renderTop() {
   if (UI.tab === 'today') {
     const td = todayStr(), d = pd(td);
     h = `<div class="top-r"><h1>${d.getMonth() + 1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일</h1>${brand}${gear}</div><div class="wk">` +
-      Array.from({ length: 7 }, (_, i) => { const s = addDays(td, i), x = pd(s), l = dayList(s).filter(o => !o.done).slice(0, 3);
-        return `<button data-act="wk" data-d="${s}" class="${i ? '' : 'on'} ${x.getDay() === 0 || holNames(s).length ? 'hol' : ''}" aria-label="${fmtMD(s)}"><span>${i ? DOW[x.getDay()] : '오늘'}</span><b>${x.getDate()}</b><i>${l.map(() => '<em></em>').join('')}</i></button>`; }).join('') + '</div>';
+      Array.from({ length: 7 }, (_, i) => { const s = addDays(td, i - (d.getDay() - S.set.weekStart + 7) % 7), x = pd(s), l = dayList(s).filter(o => !o.done).slice(0, 3);
+        return `<button data-act="wk" data-d="${s}" class="${s === td ? 'on' : s < td ? 'past' : ''} ${x.getDay() === 0 || holNames(s).length ? 'hol' : x.getDay() === 6 ? 'sat' : ''}" aria-label="${fmtMD(s)}${s === td ? ' 오늘' : ''}"><span>${DOW[x.getDay()]}</span><b>${x.getDate()}</b><i>${l.map(() => '<em></em>').join('')}</i></button>`; }).join('') + '</div>';
   } else if (UI.tab === 'cal') {
     const n = new Date(), off = UI.y !== n.getFullYear() || UI.m !== n.getMonth() || UI.sel !== todayStr();
     h = `<div class="top-r">${back}<h1><button class="ym" data-act="pickmonth">${UI.y}년 ${UI.m + 1}월</button></h1>${off ? '<button class="today-btn" data-act="today">오늘</button>' : ''}` +

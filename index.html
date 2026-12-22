@@ -1488,8 +1488,7 @@ function openItem(o) {
     }
   });
   draw();
-  L = Layers.open(el, { onBack: tryClose });
-  if (!rec) main.focus();
+  L = Layers.open(el, { onBack: tryClose });      // 숙제 창처럼 키보드는 글 칸을 누를 때만 (올라오는 중에 띄우면 화면이 흔들림)
 }
 
 /* =========================================================
